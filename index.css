@@ -1,0 +1,368 @@
+
+
+/* Add to the very top of index.css */
+html {
+  scroll-behavior: smooth;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root{
+  --bg: #0f0f0f;
+  --accent: #ff6b00;
+  --accent-2: #ff8533;
+  --text-on-accent: #000;
+  --text: #ffffff;
+}
+
+/* Page layout */
+/* Change this in index.css */
+main {
+  padding-top: 2rem; /* Increased from 1rem to create breathing room */
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 6%;
+  background-color: var(--bg); /* Ensure this color is solid/opaque */
+  color: var(--text);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 80px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); /* Adds a shadow to separate it from the image */
+}
+
+/* Logo */
+.logo {
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  background-color: transparent;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+/* Desktop nav: inline links */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* Link list */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.2s ease;
+  padding: 6px 2px;
+  border-radius: 4px;
+}
+
+.nav-links a:focus,
+.nav-links a:hover {
+  color: var(--accent);
+  outline: none;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  left: 0;
+  bottom: -6px;
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus::after {
+  width: 100%;
+}
+
+/* CTA button */
+.cta {
+  text-decoration: none;
+  padding: 0.55rem 1rem;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-radius: 30px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.08s ease;
+  margin-left: 0.5rem;
+}
+
+.cta:hover,
+.cta:focus {
+  background: var(--accent-2);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+/* Hamburger / menu-toggle button */
+.menu-toggle {
+  display: none; /* shown in mobile media query */
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  z-index: 3000;
+}
+
+/* three bars in the button */
+/* Update this in index.css */
+.menu-toggle .bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  margin: 5px 0; /* Changed from 4px to 5px for better alignment */
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* active = open menu (morph to X) */
+/* Update these in index.css */
+.menu-toggle.active .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg); /* Changed from 6px to 7px */
+}
+
+.menu-toggle.active .bar:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px); /* Optional: adds a nice slide-out effect */
+}
+
+.menu-toggle.active .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg); /* Changed from -6px to -7px */
+}
+
+/* Mobile nav dropdown (hidden by default) */
+.nav-mobile {
+  display: none;
+}
+
+/* Mission & vission (kept similar) */
+.mission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 4rem 8%;
+}
+
+.vission {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  padding: 4rem 8%;
+  flex-direction: row-reverse; /* image left on desktop */
+}
+
+.vission-content,
+.vission-image {
+  flex: 1 1 50%;
+  min-width: 0;
+}
+
+.mission-content {
+  flex: 1;
+}
+
+.vission-content {
+  flex: 1;
+}
+
+.mission-content h1,
+.vission-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.mission-content p,
+.vission-content p {
+  font-size: 1.3rem;
+  line-height: 1.8;
+  color: #0f0f0f;
+}
+
+.mission-image {
+  flex: 1;
+  text-align: right;
+}
+
+.vission-image {
+  flex: 1;
+  text-align: left;
+}
+
+.mission-image img,
+.vission-image img {
+  max-width: 100%;
+  max-height: 420px;
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  display: block;
+}
+
+
+/* small accessibility focus styling */
+button:focus,
+a:focus {
+  outline: 3px solid rgba(255,107,0,0.25);
+  outline-offset: 2px;
+}
+
+
+.footer {
+  background-color: var(--bg); /* Matches your header color */
+  color: var(--text);
+  padding: 3rem 8% 2rem;
+  margin-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-item {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-item:hover {
+  color: var(--accent); /* Changes to your orange accent color on hover */
+}
+
+/* Ensure the footer adjusts for mobile */
+@media (max-width: 768px) {
+  .footer-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 4%;
+    height: auto;
+  }
+
+  /* show hamburger */
+  .menu-toggle {
+    display: flex;
+  }
+
+  /* hide desktop nav links & CTA inside header, will show mobile nav below */
+  .nav {
+    display: none;
+  }
+
+  /* mobile nav dropdown: absolute full-width box below header (animated) */
+  .nav-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  
+  /* Change position to fixed */
+  position: fixed; 
+  left: 0;
+  right: 0;
+  
+  /* Matches your header height exactly */
+  top: 85px; 
+  
+  /* Ensure it fills the screen height so you can't see content behind it if it's long */
+  height: calc(100vh - 85px); 
+  background: var(--bg);
+  
+  /* Keeps the menu above all other page content */
+  z-index: 999; 
+  
+  /* Your existing animation properties */
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 180ms ease;
+  overflow-y: auto; /* Allows scrolling if the menu has many links */
+}
+
+/* Ensure the open class still works with fixed positioning */
+.nav-mobile.open {
+  transform: scaleY(1);
+}
+
+  /* when open, scale to normal */
+  .nav-mobile.open {
+    transform: scaleY(1);
+  }
+
+  .nav-mobile .nav-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-mobile .cta {
+    display: inline-block;
+    margin-top: 0.5rem;
+    align-self: center;
+  }
+
+  .mission,
+  .vission {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+    padding: 2.5rem 6%;
+  }
+
+  .mission-image,
+  .vission-image {
+    text-align: center;
+  }
+
+  .vission-content h1,
+  .mission-content h1 {
+    font-size: 2rem;
+  }
+}
+

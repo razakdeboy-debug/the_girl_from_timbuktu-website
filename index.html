@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Girl From Timbuktu</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <header class="header">
+    <img src="image6.png" alt="logo-image" class="logo">
+
+    <!-- Desktop nav (will be hidden on mobile) -->
+    <nav class="nav" aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#"><strong>Home</strong></a></li>
+        <li><a href="#"><strong>About</strong></a></li>
+        <li><a href="#"><strong>Books</strong></a></li>
+        <li><a href="#"><strong>Team</strong></a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="cta">Contact Us</a>
+
+    <!-- Mobile menu button -->
+    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="bar" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav container (used only on small screens) -->
+  <nav class="nav-mobile" aria-label="Mobile primary" hidden>
+    <ul class="nav-links">
+      <li><a href="#"><strong>Home</strong></a></li>
+      <li><a href="#"><strong>About</strong></a></li>
+      <li><a href="#"><strong>Books</strong></a></li>
+      <li><a href="#"><strong>Team</strong></a></li>
+    </ul>
+    <a href="#contact" class="cta">Contact Us</a>
+  </nav>
+
+  <main>
+    <section class="mission">
+      <div class="mission-content">
+        <h1><strong>Our Mission</strong></h1>
+        <p>
+          <strong>To create a society where creativity and expression empower individuals and communities.
+          We seek to drive positive change, preserve cultural heritage, and thrive in harmony with the environment.</strong>
+        </p>
+      </div>
+
+      <div class="mission-image">
+        <img src="image5.png" alt="Mission illustration">
+      </div>
+    </section>
+
+    <section class="vission">
+      <div class="vission-content">
+        <h1><strong>Our Vission</strong></h1>
+        <p><strong>
+          To harness the power of spoken word, arts and creative expression to amplify marginilized voices,
+          promote education, combat climate change, empower youth and women also to celebrate Ghanaian culture,
+          fostering a more inclusive and sustainable world for future generations.
+          </strong>
+        </p>
+      </div>
+
+      <div class="vission-image">
+        <img src="image4.jpg" alt="vission-illustration">
+      </div>
+    </section>
+  </main>
+  <footer  id="contact" class="footer">
+  <div class="footer-content">
+    <p>&copy; 2025 The Girl From Timbuktu. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="mailto:raheenaasmaila@gmail.com" class="footer-item">
+        <strong>Email: raheenaasmaila@gmail.com</strong>
+      </a>
+      <a href="https://www.tiktok.com/@thegirlfromtimbuktu" target="_blank" class="footer-item">
+        <strong>TikTok: @The_Girl_From_Timbuktu</strong>
+      </a>
+    </div>
+  </div>
+</footer>
+<script>
+  (function(){
+  const btn = document.querySelector('.menu-toggle');
+  const navMobile = document.querySelector('.nav-mobile');
+  // Select all links and the CTA button inside the mobile menu
+  const mobileLinks = document.querySelectorAll('.nav-mobile a');
+
+  if(!btn || !navMobile) return;
+
+  navMobile.hidden = false;
+
+  // Function to close the menu
+  const closeMenu = () => {
+    btn.classList.remove('active');
+    navMobile.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  };
+
+  // Toggle menu on hamburger click
+  btn.addEventListener('click', () => {
+    const isOpen = btn.classList.toggle('active');
+    if(isOpen){
+      navMobile.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      closeMenu();
+    }
+  });
+
+  // NEW: Close menu when any link inside nav-mobile is clicked
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      closeMenu();
+    });
+  });
+
+  // Close the mobile menu when clicking outside or pressing Escape
+  document.addEventListener('click', (e) => {
+    if (!navMobile.classList.contains('open')) return;
+    if (btn.contains(e.target) || navMobile.contains(e.target)) return;
+    closeMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navMobile.classList.contains('open')) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
